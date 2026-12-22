@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shalalá Repostería — Muestra de página web · M.B</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column;background:#17110B}
+/* SELECTOR DE GRADOS: primer elemento de la página, pegado hasta arriba y
+   siempre visible (la cintilla no se desplaza: el scroll vive en el visor). */
+.cintilla{background:#17110B;color:#fff;text-align:center;font-size:.8rem;padding:.5rem 1rem .6rem;letter-spacing:.02em;border-bottom:2px solid #DE9A3C}
+.cintilla b{color:#DE9A3C}
+.selector-diseno{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;max-width:560px;margin:.6rem auto 0}
+.selector-diseno button{appearance:none;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-weight:700;font-size:.9rem;line-height:1.2;padding:.55rem .3rem;border-radius:999px;cursor:pointer;min-height:44px}
+.selector-diseno button small{display:block;font-size:.72rem;font-weight:600;opacity:.85;letter-spacing:.03em;line-height:1.3;margin-top:.12rem}
+.selector-diseno button:hover{background:rgba(255,255,255,.22)}
+.selector-diseno button.activo{background:#DE9A3C;color:#241A08;border-color:#DE9A3C}
+.ayuda{display:block;margin-top:.45rem;font-size:.74rem;opacity:.75}
+#visor{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="cintilla">Muestra — <b>no es la página oficial del negocio</b> · Elaborada por <b>M.B · Páginas web para negocios</b>
+  <nav class="selector-diseno" aria-label="Diseño de la muestra">
+    <button type="button" data-diseno="esencial">Esencial<small>$5,999</small></button>
+    <button type="button" data-diseno="superior" class="activo" aria-current="true">Superior<small>$9,999 · el más pedido</small></button>
+    <button type="button" data-diseno="ultra">Ultra<small>$15,999</small></button>
+  </nav>
+  <span class="ayuda">Toca un diseño para ver cómo se vería la página de Shalalá Repostería en ese paquete.</span>
+</div>
+<iframe id="visor" src="superior.html" title="Muestra de página web de Shalalá Repostería"></iframe>
+<noscript><p style="color:#fff;text-align:center;padding:1rem">Activa JavaScript para cambiar de diseño, o abre directo: <a style="color:#DE9A3C" href="esencial.html">Esencial</a> · <a style="color:#DE9A3C" href="superior.html">Superior</a> · <a style="color:#DE9A3C" href="ultra.html">Ultra</a></p></noscript>
+<script>
+var visor = document.getElementById('visor');
+var botones = document.querySelectorAll('.selector-diseno button');
+function mostrar(d){
+  if (d !== 'esencial' && d !== 'ultra') d = 'superior';
+  visor.src = d + '.html';
+  botones.forEach(function(b){
+    var on = b.getAttribute('data-diseno') === d;
+    b.classList.toggle('activo', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  try { history.replaceState(null, '', '#diseno=' + d); } catch (e) {}
+}
+botones.forEach(function(b){
+  b.addEventListener('click', function(){ mostrar(b.getAttribute('data-diseno')); });
+});
+var ini = ((location.hash || '').match(/diseno=(esencial|superior|ultra)/) || (location.search || '').match(/diseno=(esencial|superior|ultra)/) || [])[1];
+if (ini && ini !== 'superior') mostrar(ini);
+</script>
+</body>
+</html>
